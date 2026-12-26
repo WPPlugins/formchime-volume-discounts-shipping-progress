@@ -3,8 +3,10 @@
  * Admin settings page (WooCommerce > Volume & Shipping Progress).
  *
  * Every field on this page works in this plugin. A separate Pro
- * plugin is mentioned once at the bottom with an external link;
- * nothing here is disabled or locked.
+ * plugin is described once, in an optional upgrade card at the
+ * bottom of this page; nothing here is disabled or locked. The
+ * card and the "Upgrade to Pro" plugin link are hidden when the
+ * Pro plugin is active.
  *
  * @package FormChime_Volume_Shipping
  */
@@ -12,6 +14,8 @@
 defined( 'ABSPATH' ) || exit;
 
 class FCVS_Admin {
+
+	const PRO_CHECKOUT_URL = 'https://checkout.freemius.com/plugin/49000/plan/86536/';
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
@@ -33,6 +37,10 @@ class FCVS_Admin {
 	public static function links( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=fcvs-settings' ) ) . '">'
 			. esc_html__( 'Settings', 'formchime-volume-discounts-shipping-progress' ) . '</a>' );
+		if ( ! defined( 'FCVSP_VERSION' ) ) {
+			$links[] = '<a href="' . esc_url( self::PRO_CHECKOUT_URL ) . '" target="_blank" rel="noopener noreferrer">'
+				. esc_html__( 'Upgrade to Pro', 'formchime-volume-discounts-shipping-progress' ) . '</a>';
+		}
 		return $links;
 	}
 
@@ -125,10 +133,40 @@ class FCVS_Admin {
 				<p class="description"><?php esc_html_e( 'The bar is display-only: set your actual free-shipping rate in WooCommerce > Settings > Shipping, using the same threshold. You can also place the bar anywhere with the shortcode [formchime_shipping_bar].', 'formchime-volume-discounts-shipping-progress' ); ?></p>
 				<?php submit_button(); ?>
 			</form>
-			<p class="description">
-				<?php esc_html_e( 'Need multiple discount tiers, product or category targeting, multiple goals, a site-wide announcement bar, per-currency thresholds, or scheduling? Those features are offered in a separate Pro plugin from FormChime.', 'formchime-volume-discounts-shipping-progress' ); ?>
-				<a href="<?php echo esc_url( 'https://formchime.com/' ); ?>"><?php esc_html_e( 'Learn more at formchime.com', 'formchime-volume-discounts-shipping-progress' ); ?></a>
+			<?php self::pro_card(); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Optional upgrade card, shown only on this plugin's own settings page
+	 * and only while the separate Pro plugin is not active.
+	 */
+	public static function pro_card() {
+		if ( defined( 'FCVSP_VERSION' ) ) {
+			return;
+		}
+		$features = array(
+			__( 'Multi-rule priority engine: up to 10 discount rules for the whole store, specific products, or categories.', 'formchime-volume-discounts-shipping-progress' ),
+			__( 'B2B and user-role tiers for guests, customers, or wholesale roles.', 'formchime-volume-discounts-shipping-progress' ),
+			__( 'Scheduled campaigns with start and end dates.', 'formchime-volume-discounts-shipping-progress' ),
+			__( 'Progress bar with up to 5 tiers, including a free gift and an extra percentage discount.', 'formchime-volume-discounts-shipping-progress' ),
+			__( 'Per-currency thresholds.', 'formchime-volume-discounts-shipping-progress' ),
+			__( 'Local conversion analytics for discounted orders and revenue.', 'formchime-volume-discounts-shipping-progress' ),
+		);
+		?>
+		<div class="fcvs-pro-card" style="max-width:900px;margin-top:24px;padding:16px 20px;background:#fff;border:1px solid #dcdcde;border-left:4px solid #2271b1;">
+			<h2 style="margin-top:0;"><?php esc_html_e( 'Upgrade to Pro', 'formchime-volume-discounts-shipping-progress' ); ?></h2>
+			<p><?php esc_html_e( 'Everything on this page is included in this plugin. A separate, optional Pro plugin from FormChime adds:', 'formchime-volume-discounts-shipping-progress' ); ?></p>
+			<ul style="list-style:disc;margin-left:1.5em;">
+				<?php foreach ( $features as $feature ) : ?>
+					<li><?php echo esc_html( $feature ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p>
+				<a class="button button-secondary" href="<?php echo esc_url( self::PRO_CHECKOUT_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade to Pro', 'formchime-volume-discounts-shipping-progress' ); ?></a>
 			</p>
+			<p class="description"><?php esc_html_e( 'Opens the FormChime checkout on Freemius in a new tab. The Pro plugin is not required to use this plugin.', 'formchime-volume-discounts-shipping-progress' ); ?></p>
 		</div>
 		<?php
 	}

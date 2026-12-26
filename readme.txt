@@ -4,7 +4,7 @@ Tags: volume discount, quantity discount, free shipping bar, bulk discount, tier
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,9 +38,9 @@ The bar is display-only: it does not create a shipping rate. Set your actual fre
 5. In WooCommerce > Settings > Shipping, make sure a free-shipping rate exists with the same threshold.
 6. Save, then view a product page and the cart to see the tier table and progress bar.
 
-**Separate Pro plugin**
+**Pro Version**
 
-Multiple discount tiers, product or category targeting, multiple goals, a site-wide announcement bar, per-currency thresholds, and scheduling are offered in a separate Pro plugin from FormChime. See https://formchime.com/ for details. None of those features are included in, or required by, this plugin.
+A separate, optional Pro plugin from FormChime, FormChime Volume Discounts and Shipping Progress Pro, adds a multi-rule priority engine for products and categories, B2B and user-role tiers, scheduled campaigns, a progress bar with up to 5 tiers including a free gift and an extra percentage discount, per-currency thresholds, and local conversion analytics. None of those features are included in, or required by, this plugin. Details and checkout: https://checkout.freemius.com/plugin/49000/plan/86536/
 
 Built by FormChime, a solo indie developer.
 
@@ -77,6 +77,9 @@ None. This plugin makes no external calls and stores only its settings in your W
 4. Settings page: discount tier, bar placement, threshold, and messages on one page.
 
 == Changelog ==
+
+= 1.0.2 =
+* Added an optional "Upgrade to Pro" card on this plugin's own settings page and an "Upgrade to Pro" link on the Plugins screen. Both link to the separate Pro plugin and are hidden when that plugin is active.
 
 = 1.0.1 =
 * Renamed to FormChime Volume Discounts and Shipping Progress.

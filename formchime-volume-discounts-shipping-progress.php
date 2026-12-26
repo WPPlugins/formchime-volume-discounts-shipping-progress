@@ -3,7 +3,7 @@
  * Plugin Name: FormChime Volume Discounts and Shipping Progress
  * Plugin URI: https://formchime.com/
  * Description: Quantity discount for WooCommerce with a product-page tier table, plus a free-shipping progress bar for product and cart pages.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: FormChime
  * Author URI: https://profiles.wordpress.org/formchime/
  * License: GPLv2 or later
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCVS_VERSION', '1.0.1' );
+define( 'FCVS_VERSION', '1.0.2' );
 define( 'FCVS_OPTION', 'fcvs_settings' );
 define( 'FCVS_PLUGIN_FILE', __FILE__ );
 
